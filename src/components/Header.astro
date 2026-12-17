@@ -1,0 +1,35 @@
+---
+import { t, localePath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; alternate?: string }
+const { lang, alternate } = Astro.props;
+const tr = t(lang);
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const switchHref = alternate ?? localePath(other, '/');
+---
+<header class="container">
+	<a class="brand" href={localePath(lang, '/')}>{tr('site.title')}</a>
+	<nav>
+		<a href={localePath(lang, '/')}>{tr('nav.posts')}</a>
+		<a href={localePath(lang, '/about/')}>{tr('nav.about')}</a>
+		<a href={switchHref} lang={other} class="lang">{other === 'en' ? 'EN' : '中'}</a>
+		<button id="theme" aria-label={tr('theme.toggle')} title={tr('theme.toggle')}>
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+		</button>
+	</nav>
+</header>
+<script>
+	document.getElementById('theme')?.addEventListener('click', () => {
+		const dark = document.documentElement.classList.toggle('dark');
+		localStorage.setItem('theme', dark ? 'dark' : 'light');
+	});
+</script>
+<style>
+	header { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; }
+	.brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+	nav { display: flex; align-items: center; gap: 1.1rem; font-size: .95rem; }
+	nav a { text-decoration: none; color: var(--muted); }
+	nav a:hover { color: var(--fg); }
+	.lang { border: 1px solid var(--border); border-radius: 6px; padding: 0 .45rem; font-size: .8rem; }
+	button { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; display: flex; }
+	button:hover { color: var(--fg); }
+</style>

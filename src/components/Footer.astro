@@ -1,0 +1,19 @@
+---
+import { SITE } from '../consts';
+import { localePath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="container">
+	<span>© {new Date().getFullYear()} {SITE.author}</span>
+	<span class="links">
+		<a href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+		{SITE.email && <a href={`mailto:${SITE.email}`}>Email</a>}
+		<a href={localePath(lang, '/rss.xml')}>RSS</a>
+	</span>
+</footer>
+<style>
+	footer { display: flex; justify-content: space-between; padding: 2rem 1.25rem 3rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+	.links { display: flex; gap: 1rem; }
+	a { text-decoration: none; }
+</style>

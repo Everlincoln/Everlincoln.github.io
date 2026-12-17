@@ -1,0 +1,30 @@
+---
+import Base from './Base.astro';
+import { t, localePath, formatDate, type Lang } from '../i18n/ui';
+import type { Post } from '../utils/posts';
+interface Props { post: Post; lang: Lang; alternate?: string }
+const { post, lang, alternate } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const tr = t(lang);
+---
+<Base {lang} {title} {description} {alternate}>
+	<article>
+		<header>
+			<h1>{title}</h1>
+			<p class="meta muted">
+				<time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+				{updatedDate && <span> · {tr('post.updated')} {formatDate(updatedDate, lang)}</span>}
+				{tags.length > 0 && <span> · {tags.map((x) => `#${x}`).join(' ')}</span>}
+				{alternate && <span> · <a href={alternate}>{tr('post.otherLang')}</a></span>}
+			</p>
+		</header>
+		<div class="prose"><slot /></div>
+	</article>
+	<hr />
+	<a class="muted back" href={localePath(lang, '/')}>{tr('post.back')}</a>
+</Base>
+<style>
+	.meta { font-size: .9rem; margin-top: 0; }
+	.prose { margin-top: 2rem; }
+	.back { text-decoration: none; font-size: .9rem; }
+</style>

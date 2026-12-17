@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import { t, localePath, type Lang } from '../i18n/ui';
+
+interface Props { title?: string; description?: string; lang: Lang; alternate?: string }
+const { title, description, lang, alternate } = Astro.props;
+const tr = t(lang);
+const fullTitle = title ? `${title} · ${tr('site.title')}` : tr('site.title');
+const desc = description ?? tr('site.description');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={tr('site.title')} href={localePath(lang, '/rss.xml')} />
+<link rel="canonical" href={canonical} />
+{alternate && <link rel="alternate" hreflang={lang === 'zh' ? 'en' : 'zh'} href={new URL(alternate, Astro.site)} />}
+<title>{fullTitle}</title>
+<meta name="description" content={desc} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content="website" />
+<script is:inline>
+	(() => {
+		const s = localStorage.getItem('theme');
+		const dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+		document.documentElement.classList.toggle('dark', dark);
+	})();
+</script>

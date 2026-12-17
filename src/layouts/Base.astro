@@ -1,0 +1,17 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; title?: string; description?: string; alternate?: string }
+const { lang, title, description, alternate } = Astro.props;
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+	<head><BaseHead {lang} {title} {description} {alternate} /></head>
+	<body>
+		<Header {lang} {alternate} />
+		<main class="container"><slot /></main>
+		<Footer {lang} />
+	</body>
+</html>

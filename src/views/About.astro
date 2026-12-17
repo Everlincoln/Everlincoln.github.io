@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n/ui';
+import { SITE } from '../consts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+<Base {lang} title={tr('about.title')} alternate={lang === 'zh' ? '/en/about/' : '/about/'}>
+	<h1>{tr('about.title')}</h1>
+	{lang === 'zh' ? (
+		<p>这里写一点关于你自己的介绍。（编辑 <code>src/views/About.astro</code>）</p>
+	) : (
+		<p>A few words about yourself. (Edit <code>src/views/About.astro</code>)</p>
+	)}
+	<p><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></p>
+</Base>

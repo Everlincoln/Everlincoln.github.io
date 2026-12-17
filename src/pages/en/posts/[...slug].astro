@@ -1,0 +1,9 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../../layouts/Post.astro';
+import { postPaths } from '../../../utils/routes';
+export const getStaticPaths = () => postPaths('en');
+const { post, alternate } = Astro.props;
+const { Content } = await render(post);
+---
+<PostLayout {post} lang="en" {alternate}><Content /></PostLayout>
